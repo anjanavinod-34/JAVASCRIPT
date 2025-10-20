@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+   
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+   <link rel="stylesheet" href="CalcStyle.css">
+  </head>
+
+
+
+<body>
+
+    <div class="calculator bg-secondary" >
+
+        <!--calculator display screen  -->
+
+        <div class="calc-screen" style="width: 940px;">
+
+            <div class="calc-typed   ms-5 mt-5 text-center" style="width:700px;  ">
+             <input type="text" id="result" placeholder="0" class="form-control"  style="height:100px ;" readonly>
+        </div>
+
+        </div>
+
+
+      
+
+
+<!-- calculator buttons -->
+
+ <div class="calcuButtons mt-5  mb-5 text-center ">
+
+
+
+  <div class="row">
+    <div class="col-3 p-2"><button  onclick="displayContent('7')" id="seven" class="btn w-50 h-100 border fs-2 ">7</button></div>
+    <div class="col-3 p-2"><button  onclick="displayContent('8')" id="eight" class="btn w-50 h-100 border fs-2 ">8</button></div>
+    <div class="col-3 p-2"><button  onclick="displayContent('9')" id="nine" class="btn w-50 h-100 border fs-2 ">9</button></div>
+    <div class="col-3 p-2"><button  onclick="displayContent('&#10761;')"  id="mul"   class="opt btn w-50 h-100 border fs-2 text-warning">&#10761;</button></div>
+  </div>
+
+
+ <div class="row">
+    <div class="col-3 p-2"><button  onclick="displayContent('4')" id="four"  class=" btn w-50 h-100 border fs-2 ">4</button></div>
+    <div class="col-3 p-2"><button  onclick="displayContent('5')" id="five"  class=" btn w-50 h-100 border fs-2 ">5</button></div>
+    <div class="col-3 p-2"><button  onclick="displayContent('6')" id="six"   class=" btn w-50 h-100 border fs-2 ">6</button></div>
+    <div class="col-3 p-2"><button  onclick="displayContent('&#8722;')" id="minus" class="opt btn w-50 h-100 border fs-2 text-warning "> &#8722;</button></div>
+ </div>
+
+
+  <div class="row">
+    <div class="col-3 p-2"><button  onclick="displayContent('1')" id="one"   class=" btn w-50 h-100 border fs-2 ">1</button></div>
+    <div class="col-3 p-2"> <button onclick="displayContent('2')" id="two"   class=" btn w-50 h-100 border fs-2 ">2</button></div>
+    <div class="col-3 p-2"><button  onclick="displayContent('3')" id="three" class=" btn w-50 h-100 border fs-2 ">3</button> </div>
+    <div class="col-3 p-2"><button  onclick="displayContent('&#43;')" id="plus"  class="opt btn w-50 h-100 border fs-2 text-warning" > &#43;</button></div>
+  </div>
+
+
+  <div class="row">
+   <div class="col-3 p-2"> <button  onclick="clearCalcuDisplay()" id="ac" class=" btn w-50 h-100 border fs-2 text-danger ">AC</button></div>
+    <div class="col-3 p-2"><button   onclick="displayContent('0')" id="zero" class=" btn w-50 h-100 border fs-2 ">0</button></div>
+    <div class="col-3 p-2"><button   onclick="displayContent('/')" id="divide" class="opt btn w-50 h-100 border fs-2 text-warning"> &#247;</button></div>
+    <div class="col-3 p-2"><button onclick="CalcuResult()" id="equal" class="opt btn w-50 h-100 border fs-2 text-warning ">&#61;</button></div>
+  
+  </div>
+
+  <div class="row">
+  <div class="col-3 p-2"> <button  onclick="removeLastCalcDigit()" id="backspace" class=" btn w-50 h-100 border fs-2  ">&#9003;</button></div>
+ 
+  </div>
+
+
+
+ </div>
+
+           
+
+       
+
+
+    </div>
+
+    
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+
+<!-- link js file  -->
+<script src="./main.js"></script>
+</html>

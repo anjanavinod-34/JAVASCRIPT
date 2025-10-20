@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting Eligibility</title>
+
+
+    <!-- bootsrap cdn -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+
+</head>
+
+<body class="text-center m-5">
+    
+    <h1 class="text-primary my-5">Voting Eligibility</h1>
+    <div class="d-flex justify-content-center align-items-center ">
+        <input  id="userInput" type="text" class="formcontrol me-2 w-50" placeholder="enter your age!!">
+        <button onclick="VotingStatus()" class="btn btn-primary">Check</button>
+       
+    </div>
+     <div id="result"></div>
+    
+</body>
+</html>
+
+ <script>
+    function VotingStatus(){
+
+        if(userInput.value)
+    {
+
+        // alert(userInput.value>=18?"eligible for voting":"Not eligible for voting")
+
+
+        if(userInput.value>=18){
+         result.innerHTML=`<p class=text-success fs-4 fw-bolder>ELIGIBLE FOR VOTING</p>`
+         
+        }
+
+        else{
+             result.innerHTML=`<p class=text-danger fs-4 fw-bolder>NOT ELIGIBLE FOR VOTING</p>`
+
+        }
+        userInput.value=" "
+        
+    }
+
+
+    else{
+        alert("Input valid age!!!!")
+    }
+
+    }
+
+
+ </script>
+
+
+

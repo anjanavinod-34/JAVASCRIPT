@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Know About Countries!!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+ <body>
+   
+    <div style="min-height: 100vh;"   class="d-flex justify-content-center  flex-column  align-items-center bg-dark text-white">
+    
+        <h1 class="text-success my-5">Know More About Countries</h1>
+
+ 
+      <div class="d-flex align-items-center justify-content-center " style="width: 800px;">
+    <input id="userInput"  placeholder="Country Full Name!!!!"   type="text" class="form-control w-75">
+  <button onclick="getCountryDetails()" class=" ms-2 btn btn-primary "><i class="fa-solid fa-magnifying-glass"></i></button>
+  </div>
+
+ <div id="output" class="my-5">
+ 
+
+ </div>
+      
+
+
+
+    </div>
+
+</body>
+
+<script>
+  const getCountryDetails = async () => {
+    const userCountryInput=userInput.value
+    if(userCountryInput){
+      try{
+      const result= await fetch(`https://restcountries.com/v3.1/name/${userCountryInput}?fullText=true`)
+
+      
+      if(result.status==200){
+        const response=await result.json()
+        const countryDetails=response[0]
+        // console.log(countryDetails);
+       const countryCurrency=Object.values(countryDetails.currencies)[0]
+       console.log(countryCurrency);
+       
+
+        
+
+        output.innerHTML=`
+           <div class="card" style="width: 18rem;">
+          <img src="${countryDetails.flags.png}" class="card-img-top" alt="${countryDetails.flag.alt}">
+       <div class="card-body">
+      <h5 class="card-title">${countryDetails.name.common}</h5>
+     </div>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item">Captial:${countryDetails.capital}</li>
+    <li class ="list-group-item">Population:${countryDetails.population}</li>
+    <li class="list-group-item">Timezone:${countryDetails.timezones}</li>
+    <li class="list-group-item">Continent:${countryDetails.continents}</li>
+    <li class="list-group-item">Languages:${Object.values(countryDetails.languages)}</li>
+    <li class="list-group-item">${countryCurrency.symbol},${countryCurrency.name}</li>
+    
+
+
+  </ul>
+  <div class="card-body">
+    <a href="${countryDetails.maps.googleMaps}" target="_blank" class="card-link">View in a map</a>
+    
+  </div>
+</div>`
+        
+
+      }
+    
+    
+    else{
+      alert("Invalid Country Try with Other")
+    }
+  }catch(err){
+    console.log(err);
+    
+  }
+  
+}
+ else{
+      alert("fill the form completelty!!")
+    }
+  }
+</script>
+
+</html>

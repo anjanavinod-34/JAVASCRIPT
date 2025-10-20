@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+<div class=" header d-flex justify-content-between p-3 bg-info" >
+    <img  width="150px" src="assets/logo.png" alt="">
+    <button onclick="logout()"  class="btn btn-link fs-4 text-light ">Logout</button>
+ </div>
+
+ <div class="p-5 ">
+    <h1 class="text-danger fs-2 mb-3 mt-3">Hi <span id="user">User</span>,</h1>
+
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur quia consectetur cum esse dicta, quam eos sint corporis ex similique harum reprehenderit commodi, quos nesciunt veritatis placeat magnam optio. Deleniti.
+    Unde, iure. Eum laborum reprehenderit delectus amet nostrum aspernatur beatae porro voluptatibus, atque mollitia asperiores accusamus provident dolores tempore iusto eos, inventore dolorem rem. Beatae, eius dolorem? Blanditiis, officia rerum!
+    Ipsa, incidunt ullam maiores minus veniam quae laborum, quisquam eveniet, aliquid at nobis rerum corrupti voluptas repellendus cumque voluptates quos quo. Rerum, repellendus quod? Eos quia adipisci nesciunt nisi unde.
+    Doloremque similique harum omnis! Voluptates eos saepe, itaque exercitationem, iusto qui non porro nihil mollitia molestiae, nobis consectetur eligendi sequi quasi illum? Ducimus dolores eveniet voluptate numquam aut repudiandae tempore.
+    Voluptatum ullam quod alias soluta reprehenderit modi nulla debitis id fugit? Consequuntur vero consequatur dolores obcaecati magnam amet voluptate veniam voluptatibus quam. Repellat saepe facere quae. Consectetur praesentium ipsum nobis.
+    Illo, nulla est soluta nesciunt nobis alias, iusto, perferendis aliquam provident reprehenderit tempore eaque voluptatum. Amet quis tempore aut dolorem est dicta? Asperiores numquam iure consequatur commodi porro sunt necessitatibus.</p>
+
+ </div>
+
+
+
+</div>
+    
+</body>
+<script>
+
+   const username=localStorage.getItem("username")
+   user.innerHTML=username
+
+
+   if(!username){
+      alert("please login")
+      window.location="index.html"
+   }
+
+   const logout=()=>{
+      localStorage.removeItem("username")
+      window.location="index.html"
+   }
+
+</script>
+</html>

@@ -1,0 +1,17 @@
+.calcuButtons{
+    margin-left: 30px;
+    
+}
+ body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh; 
+      background: #f8f9fa; 
+    }
+
+    .calculator{
+        max-width: 800px;
+        border: 10px solid black;
+        
+    }
